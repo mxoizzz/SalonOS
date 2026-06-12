@@ -1,6 +1,6 @@
 package com.salonos.repository;
 
-import com.salonos.domain.AppUser;
+import com.salonos.entity.AppUser;
 import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
 

@@ -1,8 +1,8 @@
 package com.salonos.service;
 
 import com.salonos.config.CurrentUser;
-import com.salonos.domain.AppUser;
-import com.salonos.domain.Salon;
+import com.salonos.entity.AppUser;
+import com.salonos.entity.Salon;
 import com.salonos.dto.SalonDtos.SalonDetail;
 import com.salonos.dto.SalonDtos.SalonRequest;
 import com.salonos.dto.SalonDtos.SalonSummary;

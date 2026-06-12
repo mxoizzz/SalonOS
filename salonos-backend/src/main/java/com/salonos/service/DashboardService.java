@@ -1,8 +1,8 @@
 package com.salonos.service;
 
 import com.salonos.config.CurrentUser;
-import com.salonos.domain.Salon;
-import com.salonos.domain.enums.AppointmentStatus;
+import com.salonos.entity.Salon;
+import com.salonos.entity.enums.AppointmentStatus;
 import com.salonos.repository.AppointmentRepository;
 import com.salonos.repository.SlotRepository;
 import java.math.BigDecimal;

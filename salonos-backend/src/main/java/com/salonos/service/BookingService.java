@@ -1,19 +1,22 @@
 package com.salonos.service;
 
 import com.salonos.config.CurrentUser;
-import com.salonos.domain.Appointment;
-import com.salonos.domain.AppUser;
-import com.salonos.domain.FlashDeal;
-import com.salonos.domain.ServiceItem;
-import com.salonos.domain.Slot;
-import com.salonos.domain.StaffMember;
-import com.salonos.domain.enums.AppointmentStatus;
-import com.salonos.domain.enums.FlashDealStatus;
+import com.salonos.entity.Appointment;
+import com.salonos.entity.AppUser;
+import com.salonos.entity.FlashDeal;
+import com.salonos.entity.ServiceItem;
+import com.salonos.entity.Slot;
+import com.salonos.entity.StaffMember;
+import com.salonos.entity.enums.AppointmentStatus;
+import com.salonos.entity.enums.FlashDealStatus;
 import com.salonos.dto.BookingDtos.BookingResponse;
 import com.salonos.dto.BookingDtos.CancelBookingRequest;
 import com.salonos.dto.BookingDtos.CreateBookingRequest;
+import com.salonos.dto.BookingDtos.RescheduleBookingRequest;
+import com.salonos.dto.BookingDtos.WalkInBookingRequest;
 import com.salonos.mapper.BookingMapper;
 import com.salonos.repository.AppointmentRepository;
+import com.salonos.repository.AppUserRepository;
 import com.salonos.repository.FlashDealRepository;
 import com.salonos.repository.ServiceItemRepository;
 import com.salonos.repository.SlotRepository;
@@ -32,17 +35,19 @@ public class BookingService {
     private final StaffMemberRepository staffRepository;
     private final SlotRepository slotRepository;
     private final FlashDealRepository flashDealRepository;
+    private final AppUserRepository userRepository;
     private final AuthService authService;
     private final BookingMapper mapper;
 
     public BookingService(AppointmentRepository appointmentRepository, ServiceItemRepository serviceRepository,
             StaffMemberRepository staffRepository, SlotRepository slotRepository, FlashDealRepository flashDealRepository,
-            AuthService authService, BookingMapper mapper) {
+            AppUserRepository userRepository, AuthService authService, BookingMapper mapper) {
         this.appointmentRepository = appointmentRepository;
         this.serviceRepository = serviceRepository;
         this.staffRepository = staffRepository;
         this.slotRepository = slotRepository;
         this.flashDealRepository = flashDealRepository;
+        this.userRepository = userRepository;
         this.authService = authService;
         this.mapper = mapper;
     }
@@ -134,6 +139,72 @@ public class BookingService {
                 .filter(appointment -> appointment.getSalon().getOwner().getId().equals(currentUser.id()))
                 .map(mapper::toResponse)
                 .toList();
+    }
+
+    @Transactional
+    public BookingResponse reschedule(CurrentUser currentUser, UUID id, RescheduleBookingRequest request) {
+        Appointment appointment = findAppointment(id);
+        if (!appointment.getCustomer().getId().equals(currentUser.id())
+                && !appointment.getSalon().getOwner().getId().equals(currentUser.id())) {
+            throw new ForbiddenException("You cannot reschedule this booking");
+        }
+        Slot newSlot = slotRepository.findById(request.slotId()).orElseThrow(() -> new NotFoundException("Slot not found"));
+        if (Boolean.TRUE.equals(newSlot.getBooked())) {
+            throw new IllegalStateException("Slot is already booked");
+        }
+        appointment.getSlot().setBooked(false);
+        newSlot.setBooked(true);
+        appointment.setSlot(newSlot);
+        if (request.stylistId() != null) {
+            StaffMember stylist = staffRepository.findById(request.stylistId())
+                    .orElseThrow(() -> new NotFoundException("Stylist not found"));
+            appointment.setStylist(stylist);
+        } else {
+            appointment.setStylist(newSlot.getStylist());
+        }
+        return mapper.toResponse(appointmentRepository.save(appointment));
+    }
+
+    @Transactional
+    public BookingResponse walkIn(CurrentUser currentUser, WalkInBookingRequest request) {
+        ServiceItem service = serviceRepository.findById(request.serviceId())
+                .orElseThrow(() -> new NotFoundException("Service not found"));
+        if (!service.getSalon().getOwner().getId().equals(currentUser.id())) {
+            throw new ForbiddenException("Only the salon owner can create walk-in bookings");
+        }
+        AppUser customer = userRepository.findById(request.customerId() == null ? UUID.randomUUID() : request.customerId())
+                .orElseGet(AppUser::new);
+        if (customer.getId() == null) {
+            customer.setId(request.customerId() == null ? UUID.randomUUID() : request.customerId());
+        }
+        if (request.customerName() != null) {
+            customer.setFullName(request.customerName());
+        }
+        if (request.customerPhone() != null) {
+            customer.setPhone(request.customerPhone());
+        }
+        customer = userRepository.save(customer);
+        StaffMember stylist = request.stylistId() == null ? null
+                : staffRepository.findById(request.stylistId()).orElseThrow(() -> new NotFoundException("Stylist not found"));
+
+        Slot slot = new Slot();
+        slot.setSalon(service.getSalon());
+        slot.setStylist(stylist);
+        slot.setStartsAt(java.time.Instant.now());
+        slot.setEndsAt(java.time.Instant.now().plusSeconds(service.getDurationMinutes() == null ? 3600 : service.getDurationMinutes() * 60L));
+        slot.setBooked(true);
+        slot = slotRepository.save(slot);
+
+        Appointment appointment = new Appointment();
+        appointment.setCustomer(customer);
+        appointment.setSalon(service.getSalon());
+        appointment.setService(service);
+        appointment.setStylist(stylist);
+        appointment.setSlot(slot);
+        appointment.setTotalAmount(service.getPrice());
+        appointment.setWalkIn(true);
+        appointment.setPointsEarned(service.getPrice().divide(BigDecimal.TEN, 0, RoundingMode.DOWN).intValue());
+        return mapper.toResponse(appointmentRepository.save(appointment));
     }
 
     private Appointment findAppointment(UUID id) {

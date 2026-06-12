@@ -1,6 +1,6 @@
-package com.salonos.domain;
+package com.salonos.entity;
 
-import com.salonos.domain.enums.AppointmentStatus;
+import com.salonos.entity.enums.AppointmentStatus;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -51,6 +51,7 @@ public class Appointment {
 
     private Integer pointsEarned = 0;
     private String cancellationReason;
+    private Boolean walkIn = false;
     private Instant createdAt;
 
     @PrePersist

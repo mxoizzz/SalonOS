@@ -1,6 +1,6 @@
 package com.salonos.mapper;
 
-import com.salonos.domain.Appointment;
+import com.salonos.entity.Appointment;
 import com.salonos.dto.BookingDtos.BookingResponse;
 import org.springframework.stereotype.Component;
 

@@ -1,8 +1,8 @@
 package com.salonos.service;
 
 import com.salonos.config.CurrentUser;
-import com.salonos.domain.AppUser;
-import com.salonos.domain.enums.UserRole;
+import com.salonos.entity.AppUser;
+import com.salonos.entity.enums.UserRole;
 import com.salonos.dto.AuthDtos.RegisterRequest;
 import com.salonos.repository.AppUserRepository;
 import java.util.UUID;

@@ -1,21 +1,22 @@
-package com.salonos.domain;
+package com.salonos.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import java.math.BigDecimal;
 import java.util.UUID;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "staff_members")
+@Table(name = "services")
 @Getter
 @Setter
 @NoArgsConstructor
-public class StaffMember {
+public class ServiceItem {
     @Id
     private UUID id = UUID.randomUUID();
 
@@ -23,8 +24,10 @@ public class StaffMember {
     private Salon salon;
 
     private String name;
-    private String photoUrl;
-    private String bio;
-    private String specialties;
+    private String description;
+    private BigDecimal price;
+    private Integer durationMinutes;
+    private String category;
+    private String assignedStylistIds;
     private Boolean active = true;
 }

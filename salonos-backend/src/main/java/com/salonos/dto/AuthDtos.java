@@ -1,7 +1,7 @@
 package com.salonos.dto;
 
-import com.salonos.domain.enums.BeautyPassTier;
-import com.salonos.domain.enums.UserRole;
+import com.salonos.entity.enums.BeautyPassTier;
+import com.salonos.entity.enums.UserRole;
 import java.util.UUID;
 
 public final class AuthDtos {

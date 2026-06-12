@@ -1,6 +1,6 @@
 package com.salonos.repository;
 
-import com.salonos.domain.Salon;
+import com.salonos.entity.Salon;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;

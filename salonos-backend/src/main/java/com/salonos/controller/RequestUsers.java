@@ -1,4 +1,4 @@
-package com.salonos.web;
+package com.salonos.controller;
 
 import com.salonos.config.CurrentUser;
 import com.salonos.config.SupabaseJwtInterceptor;

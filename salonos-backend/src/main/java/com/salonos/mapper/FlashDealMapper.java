@@ -1,6 +1,6 @@
 package com.salonos.mapper;
 
-import com.salonos.domain.FlashDeal;
+import com.salonos.entity.FlashDeal;
 import com.salonos.dto.FlashDealDtos.FlashDealResponse;
 import org.springframework.stereotype.Component;
 

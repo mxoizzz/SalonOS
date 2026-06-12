@@ -1,4 +1,4 @@
-package com.salonos.web;
+package com.salonos.controller;
 
 import com.salonos.dto.AuthDtos.RegisterRequest;
 import com.salonos.dto.AuthDtos.UserResponse;

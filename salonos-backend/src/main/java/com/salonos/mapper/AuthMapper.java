@@ -1,6 +1,6 @@
 package com.salonos.mapper;
 
-import com.salonos.domain.AppUser;
+import com.salonos.entity.AppUser;
 import com.salonos.dto.AuthDtos.UserResponse;
 import org.springframework.stereotype.Component;
 

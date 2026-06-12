@@ -1,8 +1,10 @@
-package com.salonos.web;
+package com.salonos.controller;
 
 import com.salonos.dto.BookingDtos.BookingResponse;
 import com.salonos.dto.BookingDtos.CancelBookingRequest;
 import com.salonos.dto.BookingDtos.CreateBookingRequest;
+import com.salonos.dto.BookingDtos.RescheduleBookingRequest;
+import com.salonos.dto.BookingDtos.WalkInBookingRequest;
 import com.salonos.service.BookingService;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
@@ -43,6 +45,17 @@ public class BookingController {
     BookingResponse cancel(HttpServletRequest servletRequest, @PathVariable UUID id,
             @RequestBody CancelBookingRequest request) {
         return bookingService.cancel(RequestUsers.currentUser(servletRequest), id, request);
+    }
+
+    @PutMapping("/{id}/reschedule")
+    BookingResponse reschedule(HttpServletRequest servletRequest, @PathVariable UUID id,
+            @RequestBody RescheduleBookingRequest request) {
+        return bookingService.reschedule(RequestUsers.currentUser(servletRequest), id, request);
+    }
+
+    @PostMapping("/walk-in")
+    BookingResponse walkIn(HttpServletRequest servletRequest, @RequestBody WalkInBookingRequest request) {
+        return bookingService.walkIn(RequestUsers.currentUser(servletRequest), request);
     }
 
     @GetMapping("/salon/{salonId}")

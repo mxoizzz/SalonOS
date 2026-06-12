@@ -1,4 +1,4 @@
-package com.salonos.domain.enums;
+package com.salonos.entity.enums;
 
 public enum BeautyPassTier {
     SILVER,

@@ -1,7 +1,7 @@
-package com.salonos.domain;
+package com.salonos.entity;
 
-import com.salonos.domain.enums.BeautyPassTier;
-import com.salonos.domain.enums.UserRole;
+import com.salonos.entity.enums.BeautyPassTier;
+import com.salonos.entity.enums.UserRole;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;

@@ -1,6 +1,6 @@
 package com.salonos.dto;
 
-import com.salonos.domain.enums.FlashDealStatus;
+import com.salonos.entity.enums.FlashDealStatus;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;

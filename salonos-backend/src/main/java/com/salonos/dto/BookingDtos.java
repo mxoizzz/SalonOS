@@ -1,6 +1,6 @@
 package com.salonos.dto;
 
-import com.salonos.domain.enums.AppointmentStatus;
+import com.salonos.entity.enums.AppointmentStatus;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
@@ -11,6 +11,13 @@ public final class BookingDtos {
 
     public record CreateBookingRequest(UUID salonId, UUID serviceId, UUID stylistId, UUID slotId,
             UUID flashDealId, Integer loyaltyPointsToRedeem) {
+    }
+
+    public record RescheduleBookingRequest(UUID slotId, UUID stylistId) {
+    }
+
+    public record WalkInBookingRequest(UUID salonId, UUID serviceId, UUID stylistId, UUID customerId,
+            String customerName, String customerPhone) {
     }
 
     public record CancelBookingRequest(String reason) {

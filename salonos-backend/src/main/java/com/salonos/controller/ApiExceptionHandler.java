@@ -1,4 +1,4 @@
-package com.salonos.web;
+package com.salonos.controller;
 
 import com.salonos.service.ForbiddenException;
 import com.salonos.service.NotFoundException;

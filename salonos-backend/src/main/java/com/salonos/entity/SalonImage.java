@@ -1,32 +1,28 @@
-package com.salonos.domain;
+package com.salonos.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
-import java.time.Instant;
 import java.util.UUID;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "slots")
+@Table(name = "salon_images")
 @Getter
 @Setter
 @NoArgsConstructor
-public class Slot {
+public class SalonImage {
     @Id
     private UUID id = UUID.randomUUID();
 
     @ManyToOne(fetch = FetchType.LAZY)
     private Salon salon;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    private StaffMember stylist;
-
-    private Instant startsAt;
-    private Instant endsAt;
-    private Boolean booked = false;
+    private String imageUrl;
+    private String caption;
+    private Integer sortOrder = 0;
 }

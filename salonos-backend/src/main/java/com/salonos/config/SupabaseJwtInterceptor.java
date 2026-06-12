@@ -25,6 +25,8 @@ public class SupabaseJwtInterceptor implements HandlerInterceptor {
             "/salons/search",
             "/salons/",
             "/flash-deals/nearby",
+            "/reviews/salon/",
+            "/salon-images/salon/",
             "/health");
 
     private final ObjectMapper objectMapper;

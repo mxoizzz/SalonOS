@@ -1,11 +1,11 @@
 package com.salonos.service;
 
 import com.salonos.config.CurrentUser;
-import com.salonos.domain.FlashDeal;
-import com.salonos.domain.Salon;
-import com.salonos.domain.ServiceItem;
-import com.salonos.domain.Slot;
-import com.salonos.domain.enums.FlashDealStatus;
+import com.salonos.entity.FlashDeal;
+import com.salonos.entity.Salon;
+import com.salonos.entity.ServiceItem;
+import com.salonos.entity.Slot;
+import com.salonos.entity.enums.FlashDealStatus;
 import com.salonos.dto.FlashDealDtos.CreateFlashDealRequest;
 import com.salonos.dto.FlashDealDtos.FlashDealResponse;
 import com.salonos.mapper.FlashDealMapper;

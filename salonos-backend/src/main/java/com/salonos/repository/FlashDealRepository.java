@@ -1,7 +1,7 @@
 package com.salonos.repository;
 
-import com.salonos.domain.FlashDeal;
-import com.salonos.domain.enums.FlashDealStatus;
+import com.salonos.entity.FlashDeal;
+import com.salonos.entity.enums.FlashDealStatus;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;

@@ -1,12 +1,12 @@
 package com.salonos.config;
 
-import com.salonos.domain.AppUser;
-import com.salonos.domain.FlashDeal;
-import com.salonos.domain.Salon;
-import com.salonos.domain.ServiceItem;
-import com.salonos.domain.Slot;
-import com.salonos.domain.StaffMember;
-import com.salonos.domain.enums.UserRole;
+import com.salonos.entity.AppUser;
+import com.salonos.entity.FlashDeal;
+import com.salonos.entity.Salon;
+import com.salonos.entity.ServiceItem;
+import com.salonos.entity.Slot;
+import com.salonos.entity.StaffMember;
+import com.salonos.entity.enums.UserRole;
 import com.salonos.repository.AppUserRepository;
 import com.salonos.repository.FlashDealRepository;
 import com.salonos.repository.SalonRepository;

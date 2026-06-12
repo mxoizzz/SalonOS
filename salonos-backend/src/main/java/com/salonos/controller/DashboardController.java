@@ -1,4 +1,4 @@
-package com.salonos.web;
+package com.salonos.controller;
 
 import com.salonos.service.DashboardService;
 import com.salonos.service.DashboardService.DashboardSummary;
